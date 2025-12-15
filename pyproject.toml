@@ -1,0 +1,7 @@
+[project]
+name = "arztsuche-exporter"
+version = "0.1.0"
+description = "Export some arztsuche-bw data"
+authors = []
+requires-python = ">=3.13"
+dependencies = []
