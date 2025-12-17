@@ -35,12 +35,13 @@
           project = inputs.pyproject-nix.lib.project.loadPyproject {
             projectRoot = ./.;
           };
-          python = pkgs.python315;
+          python = pkgs.python313;
         in
         {
           devShells.default = pkgs.mkShell {
-            packages = [
+            packages = with pkgs; [
               (python.withPackages (project.renderers.withPackages { inherit python; }))
+              python313Packages.uv
             ];
           };
 
