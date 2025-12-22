@@ -159,3 +159,5 @@ def main():
     assert len(doctors) == len(soup)
     df = pandas.concat([x.produce_dataframe() for x in doctors])
     print(df)
+    df.replace(to_replace=re.compile(r'\n'), value="<br>", inplace=True)
+    print(df.to_markdown(index=False))
