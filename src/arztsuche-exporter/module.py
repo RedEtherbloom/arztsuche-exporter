@@ -1,5 +1,6 @@
 import argparse
 import pathlib
+from pydoc import doc
 import sys
 import time
 from bs4 import BeautifulSoup
@@ -84,14 +85,12 @@ class DoctorRow:
         elif extra_elem is None:
             print("Extra data not found. Ignoring")
 
-        # Root has a single child
-        doctor_elem = doctor_elem.contents[0]
-        Name = doctor_elem.contents[0].string
+        Name = doctor_elem.find_next()
         if Name is None:
             print(doctor_elem)
             sys.exit(1)
 
-        hours = doctor_elem.find_all(class_="termintabelle") 
+        hours = doctor_elem.find_all(class_="termintabelle")
         if len(hours) == 0:
             print("No hours found")
             return None
@@ -138,7 +137,8 @@ class DoctorRow:
         df = pandas.DataFrame(data=[[name, hours, qualifications, address, contact, extra_details]], columns=["Name", "Hours", "Qualifications", "Address", "Contact", "Extra details"])
         return df
 
-if __name__ == "__main__":
+
+def main():
     parser = argparse.ArgumentParser(prog="Arztsuche-BW Exporter")
     parser.add_argument('-u', '--url', help="URL to start the parsing from")
     parser.add_argument('-f', '--file', nargs='*', type=list[str], help="File(s) to parse")
